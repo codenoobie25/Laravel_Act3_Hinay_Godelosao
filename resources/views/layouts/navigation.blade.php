@@ -15,6 +15,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('rice_menu.index')" :active="request()->routeIs('rice_menu.index')">
+                        {{ __('Rice Menu') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('order_rice.index')" :active="request()->routeIs('order_rice.index')">
+                        {{ __('Order Rice') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('payment.index')" :active="request()->routeIs('payment.index')">
+                        {{ __('Payment') }}
+                    </x-nav-link>
                 </div>
             </div>
 

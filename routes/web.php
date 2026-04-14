@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Rice_Menu_controller;
+use App\Http\Controllers\Order_Rice_Controller;
+use App\Http\Controllers\Payment_controller;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -17,4 +20,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+Route::middleware('auth')->group(function () {
+    Route::get('/rice', [Rice_Menu_controller::class, 'index'])->name('rice_menu.index');
+    Route::get('/order-rice', [Order_Rice_Controller::class, 'index'])->name('order_rice.index');
+    Route::get('/payment', [Payment_controller::class, 'index'])->name('payment.index');
+});
+require __DIR__ . '/auth.php';
